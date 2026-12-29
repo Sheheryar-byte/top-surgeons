@@ -30,7 +30,7 @@ export default function Doctor({ d }) {
         {phone && <a className="btn" href={`tel:${phone.replace(/[ -]/g, "")}`}>Call now</a>}
       </div>
       <button className="btn solid" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Close full profile" : "View full profile"}</button>
-      <motion.div className="details" initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }} inert={!open}>
+      <motion.div className="details" initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}>
         {d.sections.map(s => (
           <section key={s.title} className={s.rows ? "wide" : ""}>
             <h4>{s.title}</h4>
