@@ -31,17 +31,20 @@ export default function EyeHero({ doctorCount = 9 }) {
       gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
       const [res, time, look] = ["res", "t", "look"].map(n => gl.getUniformLocation(prog, n));
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let painted = false;
       const draw = ms => {
         gl.viewport(0, 0, c.width, c.height);
         gl.uniform2f(res, c.width, c.height);
         gl.uniform1f(time, still ? 4 : ms / 1000);
         gl.uniform2f(look, ry.get() / 9, rx.get() / 7);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
+        if (!painted) {
+          c.classList.remove("fallback");
+          painted = true;
+        }
         if (!still) id = requestAnimationFrame(draw);
       };
       id = requestAnimationFrame(draw);
-    } else if (c) {
-      c.classList.add("fallback");
     }
     return () => { removeEventListener("pointermove", move); cancelAnimationFrame(id); };
   }, [rx, ry]);
@@ -49,7 +52,7 @@ export default function EyeHero({ doctorCount = 9 }) {
   return (
     <MotionConfig reducedMotion="user">
       <motion.div className="eye" style={{ scale }}>
-        <canvas ref={canvas} role="img" aria-label="PMDC-verified specialist eye surgeon examining a patient with advanced ophthalmic laser diagnostic equipment in Pakistan" />
+        <canvas ref={canvas} className="fallback" role="img" aria-label="PMDC-verified specialist eye surgeon examining a patient with advanced ophthalmic laser diagnostic equipment in Pakistan" />
         <div className="stat one"><b>{doctorCount}</b>surgeons profiled in this guide</div>
         <div className="stat two"><b>5</b>cities: Rawalpindi, Islamabad, Lahore, Karachi and Peshawar</div>
       </motion.div>
