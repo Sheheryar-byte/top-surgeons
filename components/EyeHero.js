@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useRef } from "react";
 import FRAG from "./irisShader";
-import { motion, useMotionValue, useSpring, useScroll, useTransform } from "framer-motion";
+import { motion, MotionConfig, useMotionValue, useSpring, useScroll, useTransform } from "framer-motion";
 
-export default function EyeHero() {
+export default function EyeHero({ doctorCount = 9 }) {
   const canvas = useRef(null);
   const rx = useSpring(useMotionValue(0), { stiffness: 60, damping: 14 });
   const ry = useSpring(useMotionValue(0), { stiffness: 60, damping: 14 });
@@ -13,7 +13,8 @@ export default function EyeHero() {
   useEffect(() => {
     const move = e => { ry.set((e.clientX / innerWidth - .5) * 18); rx.set((.5 - e.clientY / innerHeight) * 14); };
     addEventListener("pointermove", move);
-    const c = canvas.current, gl = c.getContext("webgl", { premultipliedAlpha: true });
+    const c = canvas.current;
+    const gl = c?.getContext("webgl", { premultipliedAlpha: true });
     let id;
     if (gl) {
       c.width = c.height = Math.min(1200, Math.round(c.clientWidth * devicePixelRatio));
@@ -39,15 +40,19 @@ export default function EyeHero() {
         if (!still) id = requestAnimationFrame(draw);
       };
       id = requestAnimationFrame(draw);
-    } else c.classList.add("fallback");
+    } else if (c) {
+      c.classList.add("fallback");
+    }
     return () => { removeEventListener("pointermove", move); cancelAnimationFrame(id); };
   }, [rx, ry]);
 
   return (
-    <motion.div className="eye" style={{ scale }} initial={{ opacity: 0, filter: "blur(30px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} transition={{ duration: 1.6 }}>
-      <canvas ref={canvas} role="img" aria-label="PMDC-verified specialist eye surgeon examining a patient with advanced ophthalmic laser diagnostic equipment in Pakistan" />
-      <div className="stat one"><b>8</b>surgeons profiled in this guide</div>
-      <div className="stat two"><b>5</b>cities: Rawalpindi, Islamabad, Lahore, Karachi and Peshawar</div>
-    </motion.div>
+    <MotionConfig reducedMotion="user">
+      <motion.div className="eye" style={{ scale }}>
+        <canvas ref={canvas} role="img" aria-label="PMDC-verified specialist eye surgeon examining a patient with advanced ophthalmic laser diagnostic equipment in Pakistan" />
+        <div className="stat one"><b>{doctorCount}</b>surgeons profiled in this guide</div>
+        <div className="stat two"><b>5</b>cities: Rawalpindi, Islamabad, Lahore, Karachi and Peshawar</div>
+      </motion.div>
+    </MotionConfig>
   );
 }

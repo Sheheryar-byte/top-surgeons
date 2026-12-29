@@ -1,11 +1,4 @@
-function getSiteUrl() {
-  const url =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
-    (process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`) ||
-    "https://example.com";
-  return url.replace(/\/$/, "");
-}
+import { getSiteUrl } from "../lib/site";
 
 export default function robots() {
   const siteUrl = getSiteUrl();
