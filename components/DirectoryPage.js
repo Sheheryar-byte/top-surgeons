@@ -43,8 +43,8 @@ export default function DirectoryPage({ data }) {
           <div className="intro">
             <p>Vision for life</p>
             <h1 id="hero-heading">Top Eye Surgeons in Pakistan</h1>
-            {points.map(([title, text], i) => (
-              <details key={title} className="point" open={i === 0}>
+            {points.map(([title, text]) => (
+              <details key={title} className="point" open>
                 <summary>{title}</summary>
                 <p>{text}</p>
               </details>

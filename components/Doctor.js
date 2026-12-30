@@ -46,10 +46,10 @@ export default function Doctor({ d, slug }) {
           </a>
         )}
       </div>
-      <details className="profile-details">
+      <details className="profile-details" open>
         <summary className="btn solid">
           <span className="label-open">View full profile</span>
-          <span className="label-close">Close full profile</span>
+          <span className="label-close">Hide full profile</span>
         </summary>
         <div className="details">
           {d.sections.map((s) => (

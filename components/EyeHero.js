@@ -1,61 +1,41 @@
-"use client";
-import { useEffect, useRef } from "react";
-import FRAG from "./irisShader";
-import { motion, MotionConfig, useMotionValue, useSpring, useScroll, useTransform } from "framer-motion";
-
 export default function EyeHero({ doctorCount = 9 }) {
-  const canvas = useRef(null);
-  const rx = useSpring(useMotionValue(0), { stiffness: 60, damping: 14 });
-  const ry = useSpring(useMotionValue(0), { stiffness: 60, damping: 14 });
-  const { scrollY } = useScroll();
-  const scale = useTransform(scrollY, [0, 700], [1, 1.25]);
-
-  useEffect(() => {
-    const move = e => { ry.set((e.clientX / innerWidth - .5) * 18); rx.set((.5 - e.clientY / innerHeight) * 14); };
-    addEventListener("pointermove", move);
-    const c = canvas.current;
-    const gl = c?.getContext("webgl", { premultipliedAlpha: true });
-    let id;
-    if (gl) {
-      c.width = c.height = Math.min(1200, Math.round(c.clientWidth * devicePixelRatio));
-      const prog = gl.createProgram();
-      for (const [type, src] of [[gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"], [gl.FRAGMENT_SHADER, FRAG]]) {
-        const s = gl.createShader(type);
-        gl.shaderSource(s, src); gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
-        gl.attachShader(prog, s);
-      }
-      gl.linkProgram(prog); gl.useProgram(prog);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      const [res, time, look] = ["res", "t", "look"].map(n => gl.getUniformLocation(prog, n));
-      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let painted = false;
-      const draw = ms => {
-        gl.viewport(0, 0, c.width, c.height);
-        gl.uniform2f(res, c.width, c.height);
-        gl.uniform1f(time, still ? 4 : ms / 1000);
-        gl.uniform2f(look, ry.get() / 9, rx.get() / 7);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-        if (!painted) {
-          c.classList.remove("fallback");
-          painted = true;
-        }
-        if (!still) id = requestAnimationFrame(draw);
-      };
-      id = requestAnimationFrame(draw);
-    }
-    return () => { removeEventListener("pointermove", move); cancelAnimationFrame(id); };
-  }, [rx, ry]);
-
   return (
-    <MotionConfig reducedMotion="user">
-      <motion.div className="eye" style={{ scale }}>
-        <canvas ref={canvas} className="fallback" role="img" aria-label="PMDC-verified specialist eye surgeon examining a patient with advanced ophthalmic laser diagnostic equipment in Pakistan" />
-        <div className="stat one"><b>{doctorCount}</b>surgeons profiled in this guide</div>
-        <div className="stat two"><b>5</b>cities: Rawalpindi, Islamabad, Lahore, Karachi and Peshawar</div>
-      </motion.div>
-    </MotionConfig>
+    <div className="eye">
+      <svg
+        className="iris-svg"
+        viewBox="0 0 600 600"
+        role="img"
+        aria-label="PMDC-verified specialist eye surgeon examining a patient with advanced ophthalmic laser diagnostic equipment in Pakistan"
+      >
+        <defs>
+          <radialGradient id="irisGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#000000" />
+            <stop offset="22%" stopColor="#02040a" />
+            <stop offset="29%" stopColor="#ffc48a" />
+            <stop offset="46%" stopColor="#46d9ff" />
+            <stop offset="68%" stopColor="#0a2540" />
+            <stop offset="86%" stopColor="#050811" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#050811" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="irisHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="55%" stopColor="#46d9ff" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#050811" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="300" cy="300" r="290" fill="url(#irisHalo)" />
+        <circle cx="300" cy="300" r="225" fill="url(#irisGlow)" />
+        <circle cx="300" cy="300" r="225" fill="none" stroke="#46d9ff" strokeOpacity="0.35" strokeWidth="1.5" />
+        <circle cx="300" cy="300" r="145" fill="none" stroke="#ffc48a" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="4 8" />
+        <circle cx="300" cy="300" r="68" fill="#000000" />
+        <circle cx="272" cy="272" r="16" fill="#ffffff" fillOpacity="0.65" />
+        <circle cx="332" cy="328" r="6" fill="#46d9ff" fillOpacity="0.5" />
+      </svg>
+      <div className="stat one">
+        <b>{doctorCount}</b>surgeons profiled in this guide
+      </div>
+      <div className="stat two">
+        <b>5</b>cities: Rawalpindi, Islamabad, Lahore, Karachi and Peshawar
+      </div>
+    </div>
   );
 }
