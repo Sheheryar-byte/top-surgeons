@@ -29,7 +29,7 @@ export const metadata = {
     "PMDC registered eye doctors",
   ],
   verification: {
-    google: "iclOTOoq_YMB_yA_ucQweV0v24PhmJ3daBRwiTOLPA8",
+    google: "i_IoQjAa-NC5nSBr4GftjGKWf7nPvMwYAhZRfAneOo4",
   },
   robots: {
     index: true,
