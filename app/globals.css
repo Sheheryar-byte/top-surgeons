@@ -20,11 +20,8 @@ a{color:inherit}
 .hero{min-height:min(calc(100svh - 70px),760px);display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:2rem;width:min(1320px,90%);margin-inline:auto;padding-block:2rem}
 h1{font-size:clamp(2rem,3.8vw,3.4rem);margin:.6rem 0 2rem}
 .intro{position:relative;z-index:2}
-.point summary{list-style:none;color:var(--text);font:600 1.02rem var(--body),sans-serif;cursor:pointer;padding:.6rem 0;text-align:left}
-.point summary::-webkit-details-marker{display:none}
-.point summary::before{content:"▶";font-size:.6rem;margin-right:.8rem;display:inline-block}
-.point[open] summary::before{transform:rotate(90deg)}
-.point p{color:var(--dim);padding-left:1.4rem;padding-bottom:.4rem;max-width:52ch;font-size:.92rem}
+.point h2{color:var(--text);font:600 1.02rem var(--body),sans-serif;padding:.6rem 0 .25rem;margin-bottom:0;text-align:left}
+.point p{color:var(--dim);padding-bottom:.5rem;max-width:52ch;font-size:.92rem}
 .intro>.btn{margin-top:1.5rem}
 .eye{position:relative}
 .iris-svg{display:block;width:100%;height:auto;aspect-ratio:1}

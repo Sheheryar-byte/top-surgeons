@@ -46,37 +46,31 @@ export default function Doctor({ d, slug }) {
           </a>
         )}
       </div>
-      <details className="profile-details" open>
-        <summary className="btn solid">
-          <span className="label-open">View full profile</span>
-          <span className="label-close">Hide full profile</span>
-        </summary>
-        <div className="details">
-          {d.sections.map((s) => (
-            <section key={s.title} className={s.rows ? "wide" : ""}>
-              <h4>{s.title}</h4>
-              {s.rows ? (
-                <table>
-                  <tbody>
-                    {s.rows.map(([a, b]) => (
-                      <tr key={a}>
-                        <th scope="row">{a}</th>
-                        <td>{b}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              ) : (
-                <ul>
-                  {s.items.map((item) => (
-                    <li key={item}>{item}</li>
+      <div className="details">
+        {d.sections.map((s) => (
+          <section key={s.title} className={s.rows ? "wide" : ""}>
+            <h4>{s.title}</h4>
+            {s.rows ? (
+              <table>
+                <tbody>
+                  {s.rows.map(([a, b]) => (
+                    <tr key={a}>
+                      <th scope="row">{a}</th>
+                      <td>{b}</td>
+                    </tr>
                   ))}
-                </ul>
-              )}
-            </section>
-          ))}
-        </div>
-      </details>
+                </tbody>
+              </table>
+            ) : (
+              <ul>
+                {s.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
     </article>
   );
 }

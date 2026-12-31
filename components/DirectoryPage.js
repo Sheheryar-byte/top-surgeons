@@ -32,10 +32,6 @@ export default function DirectoryPage({ data }) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
       <HeaderClient nav={nav} />
 
       <main>
@@ -44,10 +40,10 @@ export default function DirectoryPage({ data }) {
             <p>Vision for life</p>
             <h1 id="hero-heading">Top Eye Surgeons in Pakistan</h1>
             {points.map(([title, text]) => (
-              <details key={title} className="point" open>
-                <summary>{title}</summary>
+              <div key={title} className="point">
+                <h2>{title}</h2>
                 <p>{text}</p>
-              </details>
+              </div>
             ))}
             <a className="btn solid" href="#surgeons">
               Find a surgeon
@@ -126,6 +122,11 @@ export default function DirectoryPage({ data }) {
           </div>
         </div>
       </footer>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </>
   );
 }
